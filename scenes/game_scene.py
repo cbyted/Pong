@@ -24,11 +24,35 @@ from settings import (
 class GameScene:
     def __init__(self, assets):
         self.assets = assets
-        self.background = self.assets.get_bg_img()
+
+        # Sprites para el fondo, jugadores y pelota
+        self.background = self.assets.get_image(
+            "background",
+            width=WIDTH,
+            height=HEIGHT,
+        )
+        self.player1_sprite = self.assets.get_image(
+            "player1",
+            width=PADDLE_WIDTH,
+            height=PADDLE_HEIGHT,
+        )
+        self.player2_sprite = self.assets.get_image(
+            "player2",
+            width=PADDLE_WIDTH,
+            height=PADDLE_HEIGHT,
+        )
+        self.ball_sprite = self.assets.get_image(
+            "ball",
+            width=BALL_SIZE,
+            height=BALL_SIZE,
+        )
+
+        # Tipo de funete para los puntajes
         self.score_font = self.assets.get_font(60)
 
+        # Limites de la pelota y los jugadores
         self.player_bounds = [0, HEIGHT - PADDLE_HEIGHT]
-        self.ball_bounds = [BALL_SIZE, HEIGHT - BALL_SIZE]
+        self.ball_bounds = [BALL_SIZE // 2, HEIGHT - BALL_SIZE]
 
         # Definir objetos para los jugadores y la pelota
         self.player1 = Paddle(
@@ -37,6 +61,7 @@ class GameScene:
             PADDLE_WIDTH,
             PADDLE_HEIGHT,
             PADDLE_SPEED,
+            self.player1_sprite,
             self.player_bounds,
         )
         self.player2 = Paddle(
@@ -45,6 +70,7 @@ class GameScene:
             PADDLE_WIDTH,
             PADDLE_HEIGHT,
             PADDLE_SPEED,
+            self.player2_sprite,
             self.player_bounds,
         )
         self.ball = ball(
@@ -52,6 +78,7 @@ class GameScene:
             BALL_COORD_Y,
             BALL_SIZE,
             BALL_SPEED,
+            self.ball_sprite,
             self.ball_bounds,
         )
 
@@ -94,7 +121,7 @@ class GameScene:
             self.player1_score += 1
             self.scored = True
             self.restore_players_pos()
-            self.assets.score_sound.play()
+            self.assets.get_sound("points").play()
 
         # Punto para el jugador 2
         if self.ball.pos[0] > WIDTH:
@@ -103,7 +130,7 @@ class GameScene:
             self.player2_score += 1
             self.scored = True
             self.restore_players_pos()
-            self.assets.score_sound.play()
+            self.assets.get_sound("points").play()
 
         if self.player1_score >= WINNING_SCORE:
             return "Player 1"
@@ -111,10 +138,10 @@ class GameScene:
             return "Player 2"
 
         if self.player1.get_rect().colliderect(self.ball.get_rect()):
-            self.ball.bounce(self.assets.bounce_sound)
+            self.ball.bounce(self.assets.get_sound("bounce"))
 
         if self.player2.get_rect().colliderect(self.ball.get_rect()):
-            self.ball.bounce(self.assets.bounce_sound)
+            self.ball.bounce(self.assets.get_sound("bounce"))
 
         return None
 

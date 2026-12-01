@@ -18,42 +18,29 @@ from settings import (
 class HelpScene:
     def __init__(self, assets):
         self.assets = assets
+        self.background = self.assets.get_image("help", WIDTH, HEIGHT)
+
         self.title_font = self.assets.get_font(80)
         self.subtitle_font = self.assets.get_font(36)
         self.text_font = self.assets.get_font(26)
-        self.back_btn = pygame.Rect(0, 0, 240, 55)
+        self.back_btn = pygame.Rect(0, 0, 340, 65)
         self.back_btn.center = (WIDTH // 2, HEIGHT - 100)
 
     def update(self):
         pass
 
     def draw(self, screen):
-        screen.fill(BACKGROUND_COLOR)
+        screen.blit(self.background, (0, 0))
 
-        title = self.title_font.render("= HELP =", True, TITLE_TEXT_COLOR)
-        screen.blit(title, title.get_rect(center=(WIDTH // 2, 65)))
+        title = self.title_font.render("HELP", True, TITLE_TEXT_COLOR)
+        screen.blit(title, title.get_rect(center=(WIDTH // 2, 200)))
 
-        heading_color = HEADING_COLOR
-        text_color = TEXT_COLOR
-
-        lines = [
-            ("PLAYER 1", heading_color),
-            ("W - Move up", text_color),
-            ("S - Move down", text_color),
-            ("PLAYER 2", heading_color),
-            ("UP ARROW - Move up", text_color),
-            ("DOWN ARROW - Move down", text_color),
-            ("First to 5 points wins!", WIN_INFO_COLOR),
-        ]
-
-        start_y = 155
-        line_spacing = 90
-
-        for i, (label, color) in enumerate(lines):
-            text = self.text_font.render(label, True, color)
-            screen.blit(
-                text, text.get_rect(center=(WIDTH // 2, start_y + i * line_spacing))
-            )
+        points = self.text_font.render(
+            "First to 5 points wins!",
+            True,
+            WIN_INFO_COLOR,
+        )
+        screen.blit(points, points.get_rect(center=(WIDTH // 2, 500)))
 
         # Botón para regresar
         mouse_pos = pygame.mouse.get_pos()
@@ -72,7 +59,7 @@ class HelpScene:
         inner_rect = self.back_btn.inflate(-6, -6)
         pygame.draw.rect(screen, fill_color, inner_rect)
 
-        # Texto centrado
+        # Texto centrado en el botón
         text = self.text_font.render("BACK", True, text_color)
         screen.blit(text, text.get_rect(center=self.back_btn.center))
 

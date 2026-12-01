@@ -8,7 +8,7 @@ Class para la pelota
 
 
 class ball:
-    def __init__(self, coord_x, coord_y, radio, speed, bounds):
+    def __init__(self, coord_x, coord_y, radio, speed, sprite, bounds):
         """
         bouds es una lista que contiene [up, bottom, left, right]
         """
@@ -19,18 +19,19 @@ class ball:
         self.pos = [coord_x, coord_y]
         self.radio = radio
 
-    def draw(self, screen, color):
-        """
-        función para dibujar el jugador y retornar el objeto
-        """
-        pygame.draw.circle(screen, color, self.pos, self.radio)
+        self.sprite = sprite
+
+    def draw(self, screen, color=None):
+        rect = self.sprite.get_rect(center=self.pos)
+        screen.blit(self.sprite, rect)
 
     def get_rect(self):
+        radius = self.radio // 2
         return pygame.Rect(
-            self.pos[0] - self.radio,
-            self.pos[1] - self.radio,
-            self.radio * 2,
-            self.radio * 2,
+            self.pos[0] - radius,
+            self.pos[1] - radius,
+            self.radio,
+            self.radio,
         )
 
     def bounce(self, sound):

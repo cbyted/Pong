@@ -6,7 +6,7 @@ Class para el jugador
 
 
 class Paddle:
-    def __init__(self, coord_x, coord_y, width, height, speed, bounds):
+    def __init__(self, coord_x, coord_y, width, height, speed, sprite, bounds):
         """
         bouds es una lista que contiene [up, bottom]
         """
@@ -18,12 +18,11 @@ class Paddle:
         self.width = width
         self.height = height
 
-    def draw(self, screen, color):
-        """
-        Función para dibujar el jugador y retornar el objeto
-        """
-        rect = pygame.Rect(self.coord_x, self.pos, self.width, self.height)
-        pygame.draw.rect(screen, color, rect)
+        self.sprite = sprite
+
+    def draw(self, screen, color=None):
+        rect = self.sprite.get_rect(topleft=(self.coord_x, self.pos))
+        screen.blit(self.sprite, rect)
 
     def get_rect(self):
         return pygame.Rect(self.coord_x, self.pos, self.width, self.height)

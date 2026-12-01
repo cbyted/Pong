@@ -8,7 +8,6 @@ from settings import (
     BORDER_COLOR_HOVERED,
     TEXT_COLOR,
     TEXT_COLOR_HOVERED,
-    BACKGROUND_COLOR,
     TITLE_TEXT_COLOR,
     BUTTON_WIDTH,
     BUTTON_HEIGHT,
@@ -18,6 +17,9 @@ from settings import (
 class MenuScene:
     def __init__(self, assets):
         self.assets = assets
+
+        self.background = self.assets.get_image("menu", WIDTH, HEIGHT)
+
         self.title_font = self.assets.get_font(80)
         self.text_font = self.assets.get_font(36)
 
@@ -39,7 +41,8 @@ class MenuScene:
         pass
 
     def draw(self, screen):
-        screen.fill(BACKGROUND_COLOR)
+        # screen.fill(BACKGROUND_COLOR)
+        screen.blit(self.background, (0, 0))
 
         title = self.title_font.render("= PONG =", True, TITLE_TEXT_COLOR)
         screen.blit(title, title.get_rect(center=(WIDTH // 2, 250)))

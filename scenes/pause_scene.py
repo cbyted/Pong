@@ -19,9 +19,10 @@ from settings import (
 class PauseScene:
     def __init__(self, assets):
         self.assets = assets
+        self.background = self.assets.get_image("pause", WIDTH, HEIGHT)
 
-        self.title_font = self.assets.get_font(80)
-        self.text_font = self.assets.get_font(36)
+        self.title_font = self.assets.get_font(60)
+        self.text_font = self.assets.get_font(26)
 
         self.back_btn = pygame.Rect(0, 0, BUTTON_WIDTH, BUTTON_HEIGHT)
         self.leave_btn = pygame.Rect(0, 0, BUTTON_WIDTH, BUTTON_HEIGHT)
@@ -35,9 +36,10 @@ class PauseScene:
         ]
 
     def draw(self, screen):
-        screen.fill(BACKGROUND_COLOR)
+        # screen.fill(BACKGROUND_COLOR)
+        screen.blit(self.background, (0, 0))
 
-        title = self.title_font.render("= PAUSED =", True, TITLE_TEXT_COLOR)
+        title = self.title_font.render("PAUSED", True, TITLE_TEXT_COLOR)
         screen.blit(
             title,
             title.get_rect(center=(WIDTH // 2, HEIGHT // 2 - 100)),

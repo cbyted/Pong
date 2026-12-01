@@ -4,7 +4,6 @@ from settings import (
     HEIGHT,
     BUTTON_WIDTH,
     BUTTON_HEIGHT,
-    BACKGROUND_COLOR,
     FILL_COLOR,
     FILL_COLOR_HOVERED,
     BORDER_COLOR,
@@ -20,6 +19,7 @@ from settings import (
 class GameOverScene:
     def __init__(self, winner, player1_score, player2_score, assets):
         self.assets = assets
+        self.background = self.assets.get_image("game_over", WIDTH, HEIGHT)
 
         self.title_font = self.assets.get_font(64)
         self.text_font = self.assets.get_font(28)
@@ -36,14 +36,15 @@ class GameOverScene:
             (self.restart_btn, "RESTART", "restart"),
         ]
 
-        self.restart_btn.center = (WIDTH // 2, HEIGHT // 2 + 100)
-        self.back_btn.center = (WIDTH // 2, HEIGHT // 2 + 200)
+        self.restart_btn.center = (WIDTH // 2, HEIGHT // 2 + 200)
+        self.back_btn.center = (WIDTH // 2, HEIGHT // 2 + 300)
 
     def update(self):
         pass
 
     def draw(self, screen):
-        screen.fill(BACKGROUND_COLOR)
+        # screen.fill(BACKGROUND_COLOR)
+        screen.blit(self.background, (0, 0))
 
         title = self.title_font.render("GAME OVER", True, GAME_OVER_COLOR)
         screen.blit(title, title.get_rect(center=(WIDTH // 2, HEIGHT // 4)))

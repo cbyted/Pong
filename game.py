@@ -30,7 +30,7 @@ class Game:
         # Dibujar el menu inicialmente
         self.scene_manager = SceneManager(MenuScene(self.assets_manager))
         self.scene_manager.scene.draw(self.screen)
-        self.assets_manager.intro_sound.play()
+        self.assets_manager.get_sound("intro").play()
 
         while self.running:
             for event in pygame.event.get():
@@ -48,7 +48,7 @@ class Game:
             action = self.scene_manager.scene.handle_event(event)
 
             if action == "play":
-                self.assets_manager.background_music.play()
+                self.assets_manager.get_sound("background").play()
                 self.scene_manager.change_scene(GameScene(self.assets_manager))
             elif action == "help":
                 self.scene_manager.change_scene(HelpScene(self.assets_manager))
@@ -80,7 +80,7 @@ class Game:
                         self.assets_manager,
                     )
                 )
-                self.assets_manager.game_over_sound.play()
+                self.assets_manager.get_sound("end").play()
 
             self.scene_manager.scene.draw(self.screen)
 
